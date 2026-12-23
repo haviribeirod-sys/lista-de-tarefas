@@ -30,3 +30,12 @@ li {
   gap: 8px;
   margin-bottom: 8px;
 }
+
+li span {
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.feita span {
+  text-decoration: line-through;
+}
