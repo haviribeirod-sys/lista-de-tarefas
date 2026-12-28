@@ -51,3 +51,25 @@ formulario.addEventListener('submit', (evento) => {
 });
 
 mostrar();
+
+const botaoTema = document.querySelector("#tema");
+
+const temaSalvo = localStorage.getItem("tema") || "claro";
+
+document.documentElement.dataset.tema = temaSalvo;
+
+botaoTema.textContent = temaSalvo === "claro"
+  ? "Modo escuro"
+  : "Modo claro";
+
+botaoTema.addEventListener("click", () => {
+  const temaAtual = document.documentElement.dataset.tema;
+  const novoTema = temaAtual === "claro" ? "escuro" : "claro";
+
+  document.documentElement.dataset.tema = novoTema;
+  localStorage.setItem("tema", novoTema);
+
+  botaoTema.textContent = novoTema === "claro"
+    ? "Modo escuro"
+    : "Modo claro";
+});
